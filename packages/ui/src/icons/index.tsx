@@ -1441,3 +1441,53 @@ export function KeyIcon({ size = 12, className, ...props }: IconProps) {
     </svg>
   );
 }
+
+export function AgencyIcon({ size = 12, className, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      {...props}
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M3 3.5A.5.5 0 0 1 3.5 3h7a.5.5 0 0 1 .5.5V16H3V3.5ZM5 5.5h1.5V7H5V5.5Zm3 0h1.5V7H8V5.5ZM5 8.5h1.5V10H5V8.5Zm3 0h1.5V10H8V8.5ZM5 11.5h1.5V13H5v-1.5Zm3 0h1.5V13H8v-1.5Z"
+        fill="currentColor"
+      />
+      <path
+        d="M12 7.5h4.5a.5.5 0 0 1 .5.5v8h-5V7.5ZM1.75 16.75h16.5V18H1.75v-1.25Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function SubscriptionIcon({
+  size = 12,
+  className,
+  ...props
+}: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      {...props}
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M2 5.5A.5.5 0 0 1 2.5 5h15a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-15a.5.5 0 0 1-.5-.5v-9ZM10 7.25a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5ZM4 7h1.5v1.5H4V7Zm10.5 4.5H16V13h-1.5v-1.5Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
