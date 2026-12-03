@@ -88,9 +88,10 @@ export const SideNav = () => {
   const navItem2: NavWrapperType[] = [
     {
       label: "Settings",
-      clickAction: () => {},
+      clickAction: () => router.push("/settings"),
       subItem: [],
       icon: SettingsIcon,
+      href: "/settings",
     },
     {
       label: "Theme",
