@@ -35,6 +35,7 @@ interface AutocompleteApiResponse {
 export const autocompletePlaces = async (
   input: string,
   sessionToken: string,
+  regionCodes?: string[],
 ): Promise<PlaceSuggestion[]> => {
   if (!input.trim()) return [];
 
@@ -44,7 +45,11 @@ export const autocompletePlaces = async (
       "Content-Type": "application/json",
       "X-Goog-Api-Key": PLACES_API_KEY,
     },
-    body: JSON.stringify({ input, sessionToken }),
+    body: JSON.stringify({
+      input,
+      sessionToken,
+      ...(regionCodes?.length && { includedRegionCodes: regionCodes }),
+    }),
   });
 
   if (!response.ok) return [];

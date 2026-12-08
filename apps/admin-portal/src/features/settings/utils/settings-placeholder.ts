@@ -36,14 +36,4 @@ export const OPERATING_COUNTRY_OPTIONS = [
   { label: "Northern Ireland", value: "Northern Ireland" },
 ];
 
-export const ADDRESSES_BY_POSTCODE: Record<string, string[]> = {
-  "M2 6AG": ["24 King Street, Manchester, M2 6AG", "26 King Street, Manchester, M2 6AG"],
-  "M1 1AE": ["1 Piccadilly Gardens, Manchester, M1 1AE"],
-  "LS1 4AP": ["10 Park Row, Leeds, LS1 4AP"],
-};
-
-export const POSTCODE_OPTIONS = Object.keys(ADDRESSES_BY_POSTCODE).map(
-  (postcode) => ({ label: postcode, value: postcode }),
-);
-
 export const PLACEHOLDER_POSTCODE = "M2 6AG";

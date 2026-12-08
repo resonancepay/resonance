@@ -3,11 +3,10 @@
 import { Container, Input, Radio, Select, Text } from "@resonance/ui";
 import { useEditAccountForm } from "../hooks/useEditAccountForm";
 import {
-  ADDRESSES_BY_POSTCODE,
   BUSINESS_TYPE_OPTIONS,
   OPERATING_COUNTRY_OPTIONS,
-  POSTCODE_OPTIONS,
 } from "../utils/settings-placeholder";
+import { SiteAddressAutocomplete } from "@/features/cleaning-site/components/site-address-autocomplete";
 import { AgencyLogoUpload } from "./agency-logo-upload";
 
 interface AgencyDetailsFieldsProps {
@@ -70,13 +69,8 @@ export const AgencyDetailsFields = ({
     logoPreview,
     setField,
     handleInput,
-    handlePostcodeChange,
     handleLogoChange,
   } = form;
-
-  const addressOptions = (ADDRESSES_BY_POSTCODE[formData.postcode] ?? []).map(
-    (address) => ({ label: address, value: address }),
-  );
 
   return (
     <>
@@ -132,24 +126,28 @@ export const AgencyDetailsFields = ({
       />
 
       <Container className="flex flex-col gap-3 pb-4 border-b border-border">
-        <Select
+        <Input
           label="Business Location"
           required
           variant2={variant2}
-          placeholder="Select your postcode"
-          options={POSTCODE_OPTIONS}
+          placeholder="Enter your postcode"
           value={formData.postcode}
-          onChange={handlePostcodeChange}
+          onChange={(e) => setField("postcode", e.target.value.toUpperCase())}
           error={errors.postcode}
         />
-        <Select
+        {/* Same Google address search as the cleaning-site drawers, kept to
+            the UK since that's where agencies operate. */}
+        <SiteAddressAutocomplete
+          label={null}
+          placeholder="Search for your address"
           variant2={variant2}
-          placeholder="Select your address"
-          options={addressOptions}
+          regionCodes={["gb"]}
           value={formData.business_location}
           onChange={(value) => setField("business_location", value)}
+          onPlaceSelect={(place) =>
+            setField("business_location", place.address)
+          }
           error={errors.business_location}
-          disabled={!formData.postcode}
         />
       </Container>
 

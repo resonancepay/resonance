@@ -72,12 +72,6 @@ export const useEditAccountForm = (
     (field: keyof FormValues) => (e: ChangeEvent<HTMLInputElement>) =>
       setField(field, e.target.value);
 
-  // A new postcode means a new address list, so the old address goes.
-  const handlePostcodeChange = (value: string) => {
-    setFormData((prev) => ({ ...prev, postcode: value, business_location: "" }));
-    clearError("postcode");
-  };
-
   const handleLogoChange = (file: File | null) => {
     setLogo(file);
     setLogoPreview(file ? URL.createObjectURL(file) : undefined);
@@ -112,7 +106,6 @@ export const useEditAccountForm = (
     logoPreview,
     setField,
     handleInput,
-    handlePostcodeChange,
     handleLogoChange,
     handleSubmit,
   };

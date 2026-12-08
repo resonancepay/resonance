@@ -4,7 +4,6 @@ import {
   BillingPlan,
   BillingStatus,
   CurrentSubscription,
-  PlanOption,
 } from "../types/billing.type";
 
 // Same plan colours as the internal admin's agencies table.
@@ -12,6 +11,14 @@ export const PLAN_TAG_VARIANT: Record<BillingPlan, TagVariant> = {
   Starters: "purple",
   Growth: "persian-red",
   Business: "moss-green",
+};
+
+// For plan names that come from the API ("Starter Plan", "Growth", …).
+export const getPlanTagVariant = (name: string): TagVariant => {
+  const key = name.toLowerCase();
+  if (key.includes("growth")) return PLAN_TAG_VARIANT.Growth;
+  if (key.includes("business")) return PLAN_TAG_VARIANT.Business;
+  return PLAN_TAG_VARIANT.Starters;
 };
 
 export const formatPounds = (amount: number, decimals = 2) =>
@@ -32,56 +39,6 @@ export const PLACEHOLDER_SUBSCRIPTION: CurrentSubscription = {
   access_until: "16 October 2026",
   is_cancelled: false,
 };
-
-// TODO(subscription ids): there's no public plans endpoint yet (only the
-// internal-admin list, which needs an internal-admin session), so these
-// subscription_ids are ASSUMED to be 1/2/3. Confirm them against the
-// backend's subscriptions table before release.
-export const PLAN_OPTIONS: PlanOption[] = [
-  {
-    subscription_id: 1,
-    plan: "Starters",
-    amount: 49,
-    occurrence: "month",
-    features: [
-      "For smaller cleaning teams",
-      "Up to 10 active cleaners",
-      "Assign jobs directly",
-      "1 admin account",
-    ],
-    free_trial: "7 days free trail",
-    trial_days: 7,
-  },
-  {
-    subscription_id: 2,
-    plan: "Growth",
-    amount: 99,
-    occurrence: "month",
-    features: [
-      "For growing agencies",
-      "Up to 30 active cleaners",
-      "Assign jobs directly",
-      "3 admin account",
-    ],
-    free_trial: "7 days free trail",
-    trial_days: 7,
-  },
-  {
-    subscription_id: 3,
-    plan: "Business",
-    amount: 199,
-    occurrence: "month",
-    features: [
-      "For larger operations",
-      "Up to 100 active cleaners",
-      "Assign jobs directly",
-      "Publish jobs for cleaners to claim",
-      "10 admin account",
-    ],
-    free_trial: "5 days free trail",
-    trial_days: 5,
-  },
-];
 
 const ROWS: [BillingPlan, boolean, number, BillingStatus][] = [
   ["Starters", true, 0, "Completed"],

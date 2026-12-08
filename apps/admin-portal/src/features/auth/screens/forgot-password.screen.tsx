@@ -1,37 +1,14 @@
 "use client";
 
-import { Button, Container, Input, Text } from "@resonance/ui";
+import { Button, Container, Input } from "@resonance/ui";
 import { NextIcon } from "@resonance/ui/icons";
-import { AuthLinkPrompt, RegisterPrompt } from "../components/auth-link-prompt";
+import { RegisterPrompt } from "../components/auth-link-prompt";
 import { AuthWrapper } from "../components/wrappers/auth-wrapper";
 import { useForgotPasswordScreen } from "../hooks/usePasswordRecovery";
 
 export const ForgotPasswordScreen = () => {
-  const { email, setEmail, emailError, sentTo, handleSubmit, isPending } =
+  const { email, setEmail, emailError, handleSubmit, isPending } =
     useForgotPasswordScreen();
-
-  if (sentTo) {
-    return (
-      <AuthWrapper
-        authLabel="Check your email"
-        subAuthLabel={
-          <Text className="text-secondary" variant="bodySmall">
-            If an account exists for{" "}
-            <Text as="span" variant="bodySmall" tone="primary">
-              {sentTo}
-            </Text>
-            , we&apos;ve sent a link to reset your password.
-          </Text>
-        }
-      >
-        <AuthLinkPrompt
-          prompt="Remembered your password?"
-          linkLabel="Log In"
-          href="/login"
-        />
-      </AuthWrapper>
-    );
-  }
 
   return (
     <AuthWrapper

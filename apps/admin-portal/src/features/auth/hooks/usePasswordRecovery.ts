@@ -8,13 +8,21 @@ import { PASSWORD_REQUIREMENTS } from "../utils/password-requirements";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const useForgotPasswordScreen = () => {
+  const router = useRouter();
   const { addToast } = useToast();
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
-  const [sentTo, setSentTo] = useState("");
 
+  // Same as the internal admin: confirm with a toast and go back to login.
   const { mutate, isPending } = useForgotPassword(
-    () => setSentTo(email.trim()),
+    () => {
+      addToast({
+        variant: "success",
+        title: "Reset link sent",
+        description: "Password reset link sent to email",
+      });
+      router.replace("/login");
+    },
     (e) =>
       addToast({
         variant: "error",
@@ -44,7 +52,6 @@ export const useForgotPasswordScreen = () => {
       if (emailError) setEmailError("");
     },
     emailError,
-    sentTo,
     handleSubmit,
     isPending,
   };

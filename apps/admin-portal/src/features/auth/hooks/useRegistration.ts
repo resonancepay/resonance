@@ -2,19 +2,20 @@ import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEditAccountForm } from "@/features/settings/hooks/useEditAccountForm";
 import { AgencyBusinessInfo } from "@/features/settings/types/settings.type";
-import { PLAN_OPTIONS } from "@/features/settings/utils/billing-placeholder";
-import { PlanOption } from "@/features/settings/types/billing.type";
 import { useToast } from "@/shared/toast";
 import {
   useChooseTenantPlan,
   useRegisterTenant,
   useResendTenantOtp,
   useSetupTenantAgency,
+  useSubscriptionPlans,
   useVerifyTenantOtp,
 } from "./auth.hooks";
 import { registerSchema, RegisterSchema } from "../types/auth.schema";
 import { PASSWORD_REQUIREMENTS } from "../utils/password-requirements";
 import { getApiErrorMessage } from "../utils/api-error";
+import { toPlanCard, TRIAL_DAYS } from "../utils/subscription-plans";
+import { SubscriptionPlan } from "../types/auth.type";
 
 // Agency registration is 3 API steps keyed by the user_id step 1 returns.
 // That id (and the email, for display) rides along in the URL, so a refresh
@@ -251,10 +252,16 @@ export const useChoosePlanScreen = () => {
   const router = useRouter();
   const { addToast } = useToast();
   const tenantId = useTenantId();
-  const [chosen, setChosen] = useState<PlanOption | null>(null);
+  const [chosenId, setChosenId] = useState<number | null>(null);
+  const plansQuery = useSubscriptionPlans();
+
+  // Only plans the internal admin hasn't suspended can be signed up to.
+  const plans = (plansQuery.data ?? [])
+    .filter((plan) => plan.is_active)
+    .map((plan) => ({ id: plan.subscription_id, card: toPlanCard(plan) }));
 
   const { mutate, isPending } = useChooseTenantPlan(
-    () => router.push(`/registration-success?plan=${chosen?.plan ?? ""}`),
+    () => router.push("/registration-success"),
     (e) =>
       addToast({
         variant: "error",
@@ -263,31 +270,34 @@ export const useChoosePlanScreen = () => {
       }),
   );
 
-  const handleChoosePlan = (option: PlanOption) => {
+  const handleChoosePlan = (
+    subscriptionId: SubscriptionPlan["subscription_id"],
+  ) => {
     if (tenantId === null || isPending) return;
-    setChosen(option);
-    mutate({ id: tenantId, subscriptionId: option.subscription_id });
+    setChosenId(subscriptionId);
+    mutate({ id: tenantId, subscriptionId });
   };
 
   return {
-    plans: PLAN_OPTIONS,
+    plans,
+    isLoading: plansQuery.isPending,
+    loadError: plansQuery.isError
+      ? getApiErrorMessage(plansQuery.error, "We couldn't load the plans.")
+      : "",
+    retry: () => plansQuery.refetch(),
     handleChoosePlan,
-    pendingPlan: isPending ? chosen?.plan : undefined,
+    pendingPlanId: isPending ? chosenId : null,
   };
 };
 
 export const useRegistrationSuccessScreen = () => {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const option =
-    PLAN_OPTIONS.find((item) => item.plan === searchParams.get("plan")) ??
-    PLAN_OPTIONS[0];
 
   const startDate = new Date();
-  startDate.setDate(startDate.getDate() + option.trial_days);
+  startDate.setDate(startDate.getDate() + TRIAL_DAYS);
 
   return {
-    trialDays: option.trial_days,
+    trialDays: TRIAL_DAYS,
     startDate: startDate.toLocaleDateString("en-GB", {
       day: "numeric",
       month: "long",

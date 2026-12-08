@@ -3,6 +3,7 @@ import {
   chooseTenantPlan,
   forgotPassword,
   getProfile,
+  getSubscriptionPlans,
   login,
   refresh,
   registerTenant,
@@ -114,8 +115,13 @@ export const useSetupTenantAgency = (
   ec?: (err: unknown) => void,
 ) => {
   return useMutation({
-    mutationFn: ({ id, payload }: { id: number; payload: TenantAgencyPayload }) =>
-      setupTenantAgency(id, payload),
+    mutationFn: ({
+      id,
+      payload,
+    }: {
+      id: number;
+      payload: TenantAgencyPayload;
+    }) => setupTenantAgency(id, payload),
     onSuccess: sc,
     onError: ec,
   });
@@ -126,9 +132,22 @@ export const useChooseTenantPlan = (
   ec?: (err: unknown) => void,
 ) => {
   return useMutation({
-    mutationFn: ({ id, subscriptionId }: { id: number; subscriptionId: number }) =>
-      chooseTenantPlan(id, subscriptionId),
+    mutationFn: ({
+      id,
+      subscriptionId,
+    }: {
+      id: number;
+      subscriptionId: number;
+    }) => chooseTenantPlan(id, subscriptionId),
     onSuccess: sc,
     onError: ec,
+  });
+};
+
+export const useSubscriptionPlans = () => {
+  return useQuery({
+    queryKey: ["subscription-plans"],
+    queryFn: () => getSubscriptionPlans(),
+    staleTime: 5 * 60 * 1000,
   });
 };

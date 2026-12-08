@@ -6,7 +6,8 @@ export type BillingPlan = "Starters" | "Growth" | "Business";
 export type BillingStatus = "Completed" | "Pending" | "Failed";
 
 export interface CurrentSubscription {
-  plan: BillingPlan;
+  // Plan names now come from the subscriptions API, so any string.
+  plan: string;
   is_trial: boolean;
   amount: number;
   occurrence: string;
@@ -16,15 +17,13 @@ export interface CurrentSubscription {
   is_cancelled: boolean;
 }
 
-export interface PlanOption {
-  // Id the tenant registration step 3 expects for this plan.
-  subscription_id: number;
-  plan: BillingPlan;
+// What a plan card needs, built from a subscriptions API plan.
+export interface PlanCardOption {
+  plan: string;
   amount: number;
   occurrence: string;
   features: string[];
-  free_trial: string;
-  trial_days: number;
+  free_trial?: string;
 }
 
 export interface BillingHistoryItem {

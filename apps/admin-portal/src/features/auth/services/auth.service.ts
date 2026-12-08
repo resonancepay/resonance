@@ -9,15 +9,14 @@ import {
   LoginResponse,
   RefreshResponse,
   ResetPasswordPayload,
+  SubscriptionPlan,
   TenantAgencyPayload,
   TenantOtpResendResponse,
   TenantRegisterPayload,
   TenantRegisterResponse,
 } from "../types/auth.type";
 
-export const login = async (
-  payload: LoginPayload,
-): Promise<LoginResponse> => {
+export const login = async (payload: LoginPayload): Promise<LoginResponse> => {
   const result = await authClient.post("/admin/login", payload);
   return result.data;
 };
@@ -109,6 +108,14 @@ export const chooseTenantPlan = async (
 ): Promise<GeneralResponse> => {
   const result = await authClient.put(`/tenant/${id}/register/step3`, {
     subscription_id,
+  });
+  return result.data;
+};
+
+// Public list (no session needed) despite living under /internal-admin.
+export const getSubscriptionPlans = async (): Promise<SubscriptionPlan[]> => {
+  const result = await authClient.get("/internal-admin/subscription/get-list", {
+    params: { page: 1, size: 100 },
   });
   return result.data;
 };

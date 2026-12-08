@@ -1,10 +1,10 @@
 import { Button, Container, Tag, Text } from "@resonance/ui";
-import { CheckIcon } from "@resonance/ui/icons";
-import { PlanOption } from "../types/billing.type";
-import { formatPounds, PLAN_TAG_VARIANT } from "../utils/billing-placeholder";
+import { CheckIcon, GiftIcon } from "@resonance/ui/icons";
+import { PlanCardOption } from "../types/billing.type";
+import { formatPounds, getPlanTagVariant } from "../utils/billing-placeholder";
 
 interface PlanOptionCardProps {
-  option: PlanOption;
+  option: PlanCardOption;
   isCurrent?: boolean;
   loading?: boolean;
   disabled?: boolean;
@@ -23,11 +23,14 @@ export const PlanOptionCard = ({
       <Container className="flex-1 flex flex-col justify-between gap-6">
         <Container className="flex flex-col gap-3">
           <Container>
-            <Tag label={option.plan} variant={PLAN_TAG_VARIANT[option.plan]} />
+            <Tag label={option.plan} variant={getPlanTagVariant(option.plan)} />
           </Container>
           <Container className="flex items-baseline gap-1">
             <Text variant="h3" tone="primary">
-              {formatPounds(option.amount, 0)}
+              {formatPounds(
+                option.amount,
+                Number.isInteger(option.amount) ? 0 : 2,
+              )}
             </Text>
             <Text variant="bodyXSmall" tone="primary">
               /{option.occurrence}
@@ -60,16 +63,20 @@ export const PlanOptionCard = ({
             </Text>
           </Container>
         ))}
-        <Container className="flex items-center gap-2">
-          {/* Space for a gift icon once one is in the library. */}
-          <Container className="w-3.5 shrink-0" />
-          <Text
-            variant="bodyXSmall"
-            className="text-brand-secondary-text-icons"
-          >
-            {option.free_trial}
-          </Text>
-        </Container>
+        {option.free_trial && (
+          <Container className="flex items-center gap-2">
+            <GiftIcon
+              size={14}
+              className="text-brand-secondary-text-icons shrink-0"
+            />
+            <Text
+              variant="bodyXSmall"
+              className="text-brand-secondary-text-icons"
+            >
+              {option.free_trial}
+            </Text>
+          </Container>
+        )}
       </Container>
     </Container>
   );

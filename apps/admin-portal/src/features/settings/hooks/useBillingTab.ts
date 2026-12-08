@@ -1,14 +1,11 @@
 import { useToast } from "@/shared/toast";
 import { useState } from "react";
-import {
-  BillingHistoryItem,
-  BillingPlan,
-  CurrentSubscription,
-} from "../types/billing.type";
+import { SubscriptionPlan } from "@/features/auth/types/auth.type";
+import { toPlanCard } from "@/features/auth/utils/subscription-plans";
+import { BillingHistoryItem, CurrentSubscription } from "../types/billing.type";
 import {
   PLACEHOLDER_BILLING_HISTORY,
   PLACEHOLDER_SUBSCRIPTION,
-  PLAN_OPTIONS,
 } from "../utils/billing-placeholder";
 
 // Placeholder until there's a billing endpoint — the subscription is held
@@ -26,9 +23,11 @@ export const useBillingTab = () => {
   const [isChoosePlanOpen, setIsChoosePlanOpen] = useState(false);
   const [isCancelOpen, setIsCancelOpen] = useState(false);
 
-  const handleChoosePlan = (plan: BillingPlan) => {
-    const option = PLAN_OPTIONS.find((item) => item.plan === plan);
-    if (!option) return;
+  // The plans come from the subscriptions API, but there's no change-plan
+  // endpoint yet, so the switch is only applied locally.
+  const handleChoosePlan = (chosen: SubscriptionPlan) => {
+    const option = toPlanCard(chosen);
+    const plan = option.plan;
     setSubscription((prev) => ({
       ...prev,
       plan,

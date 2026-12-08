@@ -1,6 +1,9 @@
 export interface LoginPayload {
   email: string;
   password: string;
+  // Tenant (agency) logins only; without it the API checks the main
+  // Resonance accounts.
+  access_id?: string;
 }
 
 export interface LoginResponse {
@@ -68,4 +71,25 @@ export interface TenantAgencyPayload {
   address: string;
   public_insurance: boolean;
   employer_insurance: boolean;
+}
+
+// ─── Subscription plans (public list) ───────────────────────────────
+
+export interface SubscriptionPlanMeta {
+  active_cleaners: number;
+  admin_account: number;
+  assign_job: boolean;
+  publish_job: boolean;
+  // Any limit or flag the backend adds later.
+  [key: string]: string | number | boolean | null | undefined;
+}
+
+export interface SubscriptionPlan {
+  subscription_id: number;
+  name: string;
+  amount: number;
+  subscribers: number;
+  occurence: string;
+  is_active: boolean;
+  meta_data: SubscriptionPlanMeta;
 }

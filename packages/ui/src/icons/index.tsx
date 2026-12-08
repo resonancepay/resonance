@@ -346,6 +346,28 @@ export function CheckIcon({ size = 20, className, ...props }: IconProps) {
   );
 }
 
+export function GiftIcon({ size = 20, className, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M3.125 7.5H16.875V10.625H3.125V7.5ZM4.375 10.625H15.625V16.875H4.375V10.625ZM10 7.5V16.875M10 7.5C9.375 5.625 7.5 4.0625 6.25 4.6875C5.3125 5.15625 5.625 6.875 7.1875 7.5M10 7.5C10.625 5.625 12.5 4.0625 13.75 4.6875C14.6875 5.15625 14.375 6.875 12.8125 7.5"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function ChevronLeftIcon({ size = 20, className, ...props }: IconProps) {
   return (
     <svg
