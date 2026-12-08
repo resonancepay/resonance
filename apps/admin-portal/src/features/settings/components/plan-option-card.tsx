@@ -5,17 +5,21 @@ import { formatPounds, PLAN_TAG_VARIANT } from "../utils/billing-placeholder";
 
 interface PlanOptionCardProps {
   option: PlanOption;
-  isCurrent: boolean;
+  isCurrent?: boolean;
+  loading?: boolean;
+  disabled?: boolean;
   onChoose: () => void;
 }
 
 export const PlanOptionCard = ({
   option,
   isCurrent,
+  loading,
+  disabled,
   onChoose,
 }: PlanOptionCardProps) => {
   return (
-    <Container className="border border-border rounded-2xl p-4 flex gap-4">
+    <Container className="bg-surface border border-border rounded-2xl p-4 flex gap-4">
       <Container className="flex-1 flex flex-col justify-between gap-6">
         <Container className="flex flex-col gap-3">
           <Container>
@@ -34,7 +38,13 @@ export const PlanOptionCard = ({
           {isCurrent ? (
             <Tag label="Active" variant="success" />
           ) : (
-            <Button size="small" variant="neutral" onClick={onChoose}>
+            <Button
+              size="small"
+              variant="neutral"
+              onClick={onChoose}
+              loading={loading}
+              disabled={disabled}
+            >
               Choose this plan
             </Button>
           )}
@@ -53,7 +63,10 @@ export const PlanOptionCard = ({
         <Container className="flex items-center gap-2">
           {/* Space for a gift icon once one is in the library. */}
           <Container className="w-3.5 shrink-0" />
-          <Text variant="bodyXSmall" className="text-brand-secondary-text-icons">
+          <Text
+            variant="bodyXSmall"
+            className="text-brand-secondary-text-icons"
+          >
             {option.free_trial}
           </Text>
         </Container>

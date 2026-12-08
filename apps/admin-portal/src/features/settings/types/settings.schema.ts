@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PASSWORD_REQUIREMENTS } from "../utils/password-requirements";
+import { PASSWORD_REQUIREMENTS } from "@/features/auth/utils/password-requirements";
 
 const passwordSchema = PASSWORD_REQUIREMENTS.reduce(
   (schema, rule) =>

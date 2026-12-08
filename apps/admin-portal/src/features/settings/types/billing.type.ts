@@ -17,11 +17,14 @@ export interface CurrentSubscription {
 }
 
 export interface PlanOption {
+  // Id the tenant registration step 3 expects for this plan.
+  subscription_id: number;
   plan: BillingPlan;
   amount: number;
   occurrence: string;
   features: string[];
   free_trial: string;
+  trial_days: number;
 }
 
 export interface BillingHistoryItem {

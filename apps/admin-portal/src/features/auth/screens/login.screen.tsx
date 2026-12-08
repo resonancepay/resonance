@@ -2,6 +2,8 @@
 import { Button, Container, Input, Text } from "@resonance/ui";
 import { NextIcon } from "@resonance/ui/icons";
 import { useRouter } from "next/navigation";
+import { RegisterPrompt } from "../components/auth-link-prompt";
+import { AuthWrapper } from "../components/wrappers/auth-wrapper";
 import { useLoginScreen } from "../hooks/useAuth";
 
 export const LoginScreen = () => {
@@ -10,16 +12,10 @@ export const LoginScreen = () => {
     useLoginScreen();
 
   return (
-    <Container>
-      <Container className="mb-5">
-        <Text tone="primary" variant="h4">
-          Welcome back! 😎
-        </Text>
-      </Container>
-      <Container as="form" onSubmit={handleLogin}>
+    <AuthWrapper authLabel="Welcome back 😎">
+      <Container as="form" noValidate onSubmit={handleLogin}>
         <Container className="mb-4">
           <Input
-            variant2
             placeholder="example@mail.com"
             label="Email Address"
             type="email"
@@ -29,41 +25,41 @@ export const LoginScreen = () => {
             error={errors.email}
           />
         </Container>
-        <Container className="mb-5">
+        <Container className="mb-4">
           <Input
-            variant2
             label="Password"
             type="password"
-            required
+            placeholder="Enter your password"
             value={formData.password}
             onChange={handleChange("password")}
             error={errors.password}
           />
-          <Container className="text-right mt-3.5 flex justify-end">
+          <Container className="flex justify-end mt-3">
             <Container
               as="button"
               type="button"
-              onClick={() => {
-                router.push("/forgot-password");
-              }}
+              onClick={() => router.push("/forgot-password")}
             >
               <Text variant="button" className="text-brand-tertiary-text-icons">
-                Forgot password
+                Forgot password?
               </Text>
             </Container>
           </Container>
         </Container>
-        <Button
-          type="submit"
-          className="w-full"
-          variant="primary"
-          rightIcon={<NextIcon />}
-          disabled={isPending}
-          loading={isPending}
-        >
-          Login
-        </Button>
+        <Container className="mt-8">
+          <Button
+            type="submit"
+            className="w-full"
+            variant="primary"
+            rightIcon={<NextIcon />}
+            disabled={isPending}
+            loading={isPending}
+          >
+            Log In
+          </Button>
+        </Container>
       </Container>
-    </Container>
+      <RegisterPrompt />
+    </AuthWrapper>
   );
 };

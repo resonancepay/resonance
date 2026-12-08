@@ -1,7 +1,7 @@
 "use client";
 
-import { PasswordRequirement } from "../password-requirement";
-import { PASSWORD_REQUIREMENTS } from "../../utils/password-requirements";
+import { PasswordRequirement } from "@/features/auth/components/pword-requirement";
+import { PASSWORD_REQUIREMENTS } from "@/features/auth/utils/password-requirements";
 import { Container, Input } from "@resonance/ui";
 import { useSettingsForm } from "../../hooks/useSettingsForm";
 import {

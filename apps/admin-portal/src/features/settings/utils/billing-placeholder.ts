@@ -33,8 +33,13 @@ export const PLACEHOLDER_SUBSCRIPTION: CurrentSubscription = {
   is_cancelled: false,
 };
 
+// TODO(subscription ids): there's no public plans endpoint yet (only the
+// internal-admin list, which needs an internal-admin session), so these
+// subscription_ids are ASSUMED to be 1/2/3. Confirm them against the
+// backend's subscriptions table before release.
 export const PLAN_OPTIONS: PlanOption[] = [
   {
+    subscription_id: 1,
     plan: "Starters",
     amount: 49,
     occurrence: "month",
@@ -45,8 +50,10 @@ export const PLAN_OPTIONS: PlanOption[] = [
       "1 admin account",
     ],
     free_trial: "7 days free trail",
+    trial_days: 7,
   },
   {
+    subscription_id: 2,
     plan: "Growth",
     amount: 99,
     occurrence: "month",
@@ -57,8 +64,10 @@ export const PLAN_OPTIONS: PlanOption[] = [
       "3 admin account",
     ],
     free_trial: "7 days free trail",
+    trial_days: 7,
   },
   {
+    subscription_id: 3,
     plan: "Business",
     amount: 199,
     occurrence: "month",
@@ -70,6 +79,7 @@ export const PLAN_OPTIONS: PlanOption[] = [
       "10 admin account",
     ],
     free_trial: "5 days free trail",
+    trial_days: 5,
   },
 ];
 

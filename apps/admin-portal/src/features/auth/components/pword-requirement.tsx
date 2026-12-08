@@ -1,7 +1,8 @@
 import { Container, Text } from "@resonance/ui";
 import { CloseIcon, TickIcon } from "@resonance/ui/icons";
 
-// Same pill as the reset-password screen: lights up once its rule is met.
+// Password rule pill — lights up once its rule is met. Used on the reset
+// password screen and in the Settings change-password drawer.
 export const PasswordRequirement = ({
   passed,
   requirement,
