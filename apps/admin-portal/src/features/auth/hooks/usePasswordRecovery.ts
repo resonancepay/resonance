@@ -12,6 +12,7 @@ export const useForgotPasswordScreen = () => {
   const { addToast } = useToast();
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
+  const [accessId, setAccessId] = useState("");
 
   // Same as the internal admin: confirm with a toast and go back to login.
   const { mutate, isPending } = useForgotPassword(
@@ -39,9 +40,12 @@ export const useForgotPasswordScreen = () => {
       return setEmailError("Please enter a valid email address");
 
     // The emailed link comes back to this app's reset page with ?token=….
+    // Like login, the Access ID is only sent when one was entered.
+    const access_id = accessId.trim();
     mutate({
       email: value,
       reset_password_link: `${window.location.origin}/reset-password`,
+      ...(access_id && { access_id }),
     });
   };
 
@@ -52,6 +56,8 @@ export const useForgotPasswordScreen = () => {
       if (emailError) setEmailError("");
     },
     emailError,
+    accessId,
+    setAccessId,
     handleSubmit,
     isPending,
   };
@@ -63,6 +69,7 @@ export const useResetPasswordScreen = () => {
   const { addToast } = useToast();
   const token = searchParams.get("token") ?? "";
   const [password, setPassword] = useState("");
+  const [accessId, setAccessId] = useState("");
 
   const requirements = PASSWORD_REQUIREMENTS.map((rule) => ({
     label: rule.label,
@@ -95,12 +102,16 @@ export const useResetPasswordScreen = () => {
       });
       return;
     }
-    mutate({ token, new_password: password });
+    // Like login, the Access ID is only sent when one was entered.
+    const access_id = accessId.trim();
+    mutate({ token, new_password: password, ...(access_id && { access_id }) });
   };
 
   return {
     password,
     setPassword,
+    accessId,
+    setAccessId,
     requirements,
     allRequirementsMet,
     hasToken: !!token,

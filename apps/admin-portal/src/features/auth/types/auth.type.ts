@@ -33,11 +33,15 @@ export interface ForgotPasswordPayload {
   email: string;
   // Page the emailed link points to; the API appends ?token=… to it.
   reset_password_link: string;
+  // Tenant (agency) accounts only, as on login.
+  access_id?: string;
 }
 
 export interface ResetPasswordPayload {
   token: string;
   new_password: string;
+  // Tenant (agency) accounts only, as on login.
+  access_id?: string;
 }
 
 // ─── Tenant (agency) registration ───────────────────────────────────

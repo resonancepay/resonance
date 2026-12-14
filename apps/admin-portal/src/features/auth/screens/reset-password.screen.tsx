@@ -2,6 +2,7 @@
 
 import { Button, Container, Input } from "@resonance/ui";
 import { TickIcon } from "@resonance/ui/icons";
+import { AccessIdInput } from "../components/access-id-input";
 import { PasswordRequirement } from "../components/pword-requirement";
 import { RegisterPrompt } from "../components/auth-link-prompt";
 import { AuthWrapper } from "../components/wrappers/auth-wrapper";
@@ -13,6 +14,8 @@ export const ResetPasswordScreen = () => {
   const {
     password,
     setPassword,
+    accessId,
+    setAccessId,
     requirements,
     allRequirementsMet,
     handleSubmit,
@@ -22,6 +25,12 @@ export const ResetPasswordScreen = () => {
   return (
     <AuthWrapper authLabel="Reset your account password">
       <Container as="form" onSubmit={handleSubmit}>
+        <Container className="mb-4">
+          <AccessIdInput
+            value={accessId}
+            onChange={(e) => setAccessId(e.target.value)}
+          />
+        </Container>
         <Container className="mb-4">
           <Input
             placeholder="Enter your new password"
