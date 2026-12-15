@@ -15,6 +15,10 @@ import { SetServiceLocationModal } from "../components/modal/set-service-locatio
 
 export const ProfileScreen = () => {
   const {
+    jobRecords,
+    isLoadingJobRecords,
+    isJobRecordsError,
+    retryJobRecords,
     fullName,
     firstName,
     lastName,
@@ -85,7 +89,12 @@ export const ProfileScreen = () => {
         </Col>
         <Col xs={24} lg={8}>
           <Container className="flex-col gap-4 flex">
-            <JobRecord />
+            <JobRecord
+              records={jobRecords}
+              isLoading={isLoadingJobRecords}
+              isError={isJobRecordsError}
+              onRetry={retryJobRecords}
+            />
             <AccountSetting
               onChangePasswordClick={openChangePassword}
               onDeleteAccountClick={openDeleteAccount}

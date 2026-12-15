@@ -346,6 +346,28 @@ export function CheckIcon({ size = 20, className, ...props }: IconProps) {
   );
 }
 
+export function BankIcon({ size = 20, className, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M2.5 7.5L10 3.125L17.5 7.5H2.5ZM4.375 7.5V13.75M8.125 7.5V13.75M11.875 7.5V13.75M15.625 7.5V13.75M3.125 13.75H16.875M1.875 16.875H18.125"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function GiftIcon({ size = 20, className, ...props }: IconProps) {
   return (
     <svg

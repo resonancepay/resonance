@@ -2,10 +2,18 @@ import { apiClient } from "@/lib/axios";
 import {
   AvailabilityEntry,
   DeleteAvailabilityPayload,
+  JobRecords,
   NewAvailabilityEntry,
   ServiceLocation,
   SetServiceLocationPayload,
 } from "../types/profile.type";
+
+// Confirmed against Swagger — GET /v1/cleaners/job-records: the signed-in
+// cleaner's assigned, completed and released job counts.
+export const getJobRecords = async (): Promise<JobRecords> => {
+  const result = await apiClient.get("/cleaners/job-records");
+  return result.data;
+};
 
 // Confirmed against Swagger — GET /v1/cleaners/availabilities.
 export const getAvailabilities = async (): Promise<AvailabilityEntry[]> => {

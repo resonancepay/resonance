@@ -2,20 +2,13 @@ import { Container, Text } from "@resonance/ui";
 import React from "react";
 import { PortalWrapper } from "./portal-wrapper";
 import {
-  DashboardIcon,
   JobIcon,
   PayIcon,
   ScoreIcon,
-  SopIcon,
 } from "@resonance/ui/icons";
 
 export const PortalSubNav = () => {
   const portalSubNavItems = [
-    {
-      label: "Dashboard",
-      href: "/dashboard",
-      icon: <DashboardIcon size={20} className="text-inverted" />,
-    },
     {
       label: "Jobs",
       href: "/jobs",
@@ -30,11 +23,6 @@ export const PortalSubNav = () => {
       label: "Score",
       href: "/score",
       icon: <ScoreIcon size={20} className="text-inverted" />,
-    },
-    {
-      label: "SOP",
-      href: "/sop",
-      icon: <SopIcon size={20} className="text-inverted" />,
     },
   ];
   return (

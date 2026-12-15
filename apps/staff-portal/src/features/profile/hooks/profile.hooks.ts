@@ -2,6 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   deleteAvailability,
   getAvailabilities,
+  getJobRecords,
   getServiceLocation,
   setupAvailability,
   setupServiceLocation,
@@ -14,11 +15,19 @@ import {
 
 export const AVAILABILITIES_QUERY_KEY = ["cleaner-availabilities"];
 export const SERVICE_LOCATION_QUERY_KEY = ["cleaner-service-location"];
+export const JOB_RECORDS_QUERY_KEY = ["cleaner-job-records"];
 
 export const useAvailabilities = () => {
   return useQuery({
     queryKey: AVAILABILITIES_QUERY_KEY,
     queryFn: () => getAvailabilities(),
+  });
+};
+
+export const useJobRecords = () => {
+  return useQuery({
+    queryKey: JOB_RECORDS_QUERY_KEY,
+    queryFn: () => getJobRecords(),
   });
 };
 

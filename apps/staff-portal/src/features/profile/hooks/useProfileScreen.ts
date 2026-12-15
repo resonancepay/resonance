@@ -18,6 +18,7 @@ import {
 import {
   AVAILABILITIES_QUERY_KEY,
   useAvailabilities,
+  useJobRecords,
   useDeleteAvailability,
   SERVICE_LOCATION_QUERY_KEY,
   useServiceLocation,
@@ -83,6 +84,12 @@ export const useProfileScreen = () => {
 
   const { data: availabilities } = useAvailabilities();
   const { data: fetchedServiceLocation } = useServiceLocation();
+  const {
+    data: jobRecords,
+    isLoading: isLoadingJobRecords,
+    isError: isJobRecordsError,
+    refetch: refetchJobRecords,
+  } = useJobRecords();
 
   const availability: AvailabilityEntry[] = availabilities ?? [];
   const serviceLocation: ServiceLocation =
@@ -278,6 +285,10 @@ export const useProfileScreen = () => {
   };
 
   return {
+    jobRecords,
+    isLoadingJobRecords,
+    isJobRecordsError,
+    retryJobRecords: () => refetchJobRecords(),
     isLoading,
     fullName,
     cleanerId: userInfo?.cleaner_id ?? "—",
