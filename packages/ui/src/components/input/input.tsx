@@ -8,6 +8,7 @@ import { InputProps } from "./input.types";
 
 export function Input({
   label,
+  labelSuffix,
   required,
   hint,
   error,
@@ -57,6 +58,7 @@ export function Input({
               *
             </Text>
           )}
+          {labelSuffix}
         </Container>
       )}
 

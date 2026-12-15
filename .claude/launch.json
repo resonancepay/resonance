@@ -4,23 +4,50 @@
     {
       "name": "staff-portal",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "apps/staff-portal", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "apps/staff-portal",
+        "run",
+        "dev"
+      ],
       "port": 3001,
-      "autoPort": true
+      "autoPort": false
     },
     {
       "name": "admin-portal",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "apps/admin-portal", "run", "dev", "--", "-p", "3002"],
+      "runtimeArgs": [
+        "--prefix",
+        "apps/admin-portal",
+        "run",
+        "dev"
+      ],
       "port": 3002,
-      "autoPort": true
+      "autoPort": false
     },
     {
       "name": "client-portal",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "apps/client-portal", "run", "dev", "--", "-p", "3003"],
+      "runtimeArgs": [
+        "--prefix",
+        "apps/client-portal",
+        "run",
+        "dev"
+      ],
       "port": 3003,
-      "autoPort": true
+      "autoPort": false
+    },
+    {
+      "name": "internal-admin",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "apps/internal-admin",
+        "run",
+        "dev"
+      ],
+      "port": 3004,
+      "autoPort": false
     }
   ]
 }

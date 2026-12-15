@@ -16,6 +16,7 @@ export const useLoginScreen = () => {
   const [formData, setFormData] = useState<LoginPayload>({
     email: "",
     password: "",
+    access_id: "",
   });
 
   const [errors, setErrors] = useState<LoginErrors>({});
@@ -69,7 +70,9 @@ export const useLoginScreen = () => {
       return;
     }
 
-    mutate(formData);
+    // Only send the Access ID when one was entered.
+    const { access_id, ...credentials } = result.data;
+    mutate(access_id ? { ...credentials, access_id } : credentials);
   };
 
   return {

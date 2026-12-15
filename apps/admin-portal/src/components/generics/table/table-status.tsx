@@ -7,7 +7,7 @@ import {
 } from "@resonance/ui/job-status";
 import React from "react";
 
-// Cleaner-only statuses (not part of the shared Job status vocabulary).
+// Cleaner and billing statuses (not part of the shared Job status vocabulary).
 const CLEANER_STATUS_CONFIG = {
   rejected: {
     label: "Rejected",
@@ -26,6 +26,16 @@ const CLEANER_STATUS_CONFIG = {
   },
   suspended: {
     label: "Suspended",
+    bg: "bg-danger-bg-bold",
+    icon: DangerIcon,
+  },
+  completed: {
+    label: "Completed",
+    bg: "bg-success-bg-bold",
+    icon: SuccessIcon,
+  },
+  failed: {
+    label: "Failed",
     bg: "bg-danger-bg-bold",
     icon: DangerIcon,
   },

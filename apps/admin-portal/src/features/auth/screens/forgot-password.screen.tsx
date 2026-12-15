@@ -1,47 +1,58 @@
 "use client";
 
-import { Button, Container, Input, Text } from "@resonance/ui";
+import { Button, Container, Input } from "@resonance/ui";
 import { NextIcon } from "@resonance/ui/icons";
-import { useRouter } from "next/navigation";
-import { FormEvent } from "react";
+import { AccessIdInput } from "../components/access-id-input";
+import { RegisterPrompt } from "../components/auth-link-prompt";
+import { AuthWrapper } from "../components/wrappers/auth-wrapper";
+import { useForgotPasswordScreen } from "../hooks/usePasswordRecovery";
 
 export const ForgotPasswordScreen = () => {
-  const router = useRouter();
+  const {
+    email,
+    setEmail,
+    emailError,
+    accessId,
+    setAccessId,
+    handleSubmit,
+    isPending,
+  } = useForgotPasswordScreen();
 
   return (
-    <Container>
-      <Container className="mb-5">
-        <Text tone="primary" variant="h4">
-          Recover your account
-        </Text>
-        <Text tone="secondary" variant="bodySmall" className="mt-2">
-          Enter your email address. We will send you a password reset link.
-        </Text>
-      </Container>
-      <Container
-        as="form"
-        onSubmit={(e: FormEvent) => {
-          e.preventDefault();
-          router.push("/reset-password");
-        }}
-      >
-        <Container className="mb-5">
-          <Input
-            variant2
-            placeholder="example@mail.com"
-            label="Email Address"
-            required
+    <AuthWrapper
+      authLabel="Recover your account"
+      subAuthLabel="Enter your email address. We will send you a password reset link."
+    >
+      <Container as="form" noValidate onSubmit={handleSubmit}>
+        <Container className="mb-4">
+          <AccessIdInput
+            value={accessId}
+            onChange={(e) => setAccessId(e.target.value)}
           />
         </Container>
-        <Button
-          type="submit"
-          className="w-full"
-          variant="primary"
-          rightIcon={<NextIcon />}
-        >
-          Confirm Email
-        </Button>
+        <Container className="mb-4">
+          <Input
+            placeholder="example@mail.com"
+            label="Email Address"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={emailError}
+          />
+        </Container>
+        <Container className="mt-8">
+          <Button
+            type="submit"
+            className="w-full"
+            variant="primary"
+            rightIcon={<NextIcon />}
+            loading={isPending}
+          >
+            Confirm Email
+          </Button>
+        </Container>
       </Container>
-    </Container>
+      <RegisterPrompt />
+    </AuthWrapper>
   );
 };
