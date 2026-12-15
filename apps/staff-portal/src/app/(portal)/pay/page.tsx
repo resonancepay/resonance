@@ -1,5 +1,4 @@
-import { PayScreen } from "@/features/pay/services/pay.screen";
-import { Container } from "@resonance/ui";
+import { PayScreen } from "@/features/pay/screens/pay.screen";
 import { Metadata } from "next";
 import React from "react";
 

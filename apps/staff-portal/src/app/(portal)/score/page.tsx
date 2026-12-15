@@ -1,4 +1,4 @@
-import { Container } from "@resonance/ui";
+import { ScoreScreen } from "@/features/score/screens/score.screen";
 import { Metadata } from "next";
 import React from "react";
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 function Score() {
-  return <Container>Score</Container>;
+  return <ScoreScreen />;
 }
 
 export default Score;
