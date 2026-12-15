@@ -25,7 +25,9 @@ This document explains the key decisions, assumptions, and patterns used across 
 resonance/
 ├── apps/
 │   ├── admin-portal/     # Next.js app for admins
-│   └── staff-portal/     # Next.js app for staff
+│   ├── staff-portal/     # Next.js app for staff
+│   ├── client-portal/    # Next.js app for clients
+│   └── internal-admin/   # Next.js app for internal administration
 ├── packages/
 │   └── ui/               # Shared design system (components, tokens, icons, fonts)
 ├── .vscode/

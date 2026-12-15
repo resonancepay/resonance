@@ -16,6 +16,13 @@ interface SiteAddressAutocompleteProps {
   onPlaceSelect: (place: PlaceLocation) => void;
   error?: string;
   disabled?: boolean;
+  // null hides the label (e.g. when a field above already labels it).
+  label?: string | null;
+  placeholder?: string;
+  // Grey (drawers) by default; false gives the white auth-screen style.
+  variant2?: boolean;
+  // Limit suggestions to these CLDR region codes, e.g. ["gb"].
+  regionCodes?: string[];
 }
 
 export const SiteAddressAutocomplete = ({
@@ -24,6 +31,10 @@ export const SiteAddressAutocomplete = ({
   onPlaceSelect,
   error,
   disabled,
+  label = "Site Location",
+  placeholder = "Pick site location",
+  variant2 = true,
+  regionCodes,
 }: SiteAddressAutocompleteProps) => {
   const [suggestions, setSuggestions] = useState<PlaceSuggestion[]>([]);
   const [isOpen, setIsOpen] = useState(false);
@@ -48,7 +59,11 @@ export const SiteAddressAutocomplete = ({
     }
 
     debounceRef.current = setTimeout(async () => {
-      const results = await autocompletePlaces(text, sessionTokenRef.current);
+      const results = await autocompletePlaces(
+        text,
+        sessionTokenRef.current,
+        regionCodes,
+      );
       setSuggestions(results);
       setIsOpen(results.length > 0);
     }, 300);
@@ -70,18 +85,21 @@ export const SiteAddressAutocomplete = ({
 
   return (
     <Container className="flex flex-col gap-1 relative">
-      <Container className="flex items-center gap-0.5 mb-2">
-        <Text variant="bodySmall" className="text-primary">
-          Site Location
-        </Text>
-        <Text variant="bodySmall" className="text-danger-text-icons">
-          *
-        </Text>
-      </Container>
+      {label && (
+        <Container className="flex items-center gap-0.5 mb-2">
+          <Text variant="bodySmall" className="text-primary">
+            {label}
+          </Text>
+          <Text variant="bodySmall" className="text-danger-text-icons">
+            *
+          </Text>
+        </Container>
+      )}
 
       <Container
         className={[
-          "flex items-center rounded-xl border transition-colors overflow-hidden bg-muted",
+          "flex items-center rounded-xl border transition-colors overflow-hidden",
+          variant2 ? "bg-muted" : "bg-surface",
           disabled ? "opacity-60" : "",
           error
             ? "border-danger-border"
@@ -94,7 +112,7 @@ export const SiteAddressAutocomplete = ({
             onChange={(e) => handleInputChange(e.target.value)}
             onFocus={() => suggestions.length > 0 && setIsOpen(true)}
             onBlur={() => setTimeout(() => setIsOpen(false), 150)}
-            placeholder="Pick site location"
+            placeholder={placeholder}
             disabled={disabled}
             className={[
               "w-full h-10 border-0 outline-none transition-colors bg-transparent font-sans",

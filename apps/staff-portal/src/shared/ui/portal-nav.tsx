@@ -3,10 +3,7 @@ import { Container, Text } from "@resonance/ui";
 import Image from "next/image";
 import { PortalWrapper } from "./portal-wrapper";
 import {
-  ChevronDownIcon,
   DarkModeIcon,
-  DashboardIcon,
-  DashboardIcon2,
   JobIcon,
   JobIcon2,
   LightModeIcon,
@@ -15,24 +12,15 @@ import {
   PayIcon2,
   ScoreIcon,
   ScoreIcon2,
-  SopIcon,
-  SopIcon2,
-  UserIcon,
 } from "@resonance/ui/icons";
 import { useTheme } from "@/shared/hooks/useTheme";
 import { PortalNavItem } from "./portal-nav-item";
+import { PortalProfileMenu } from "./portal-profile-menu";
 import { NavItemType } from "../types/shared.types";
 
 export const PortalNav = () => {
   const { theme, toggleTheme } = useTheme();
   const navItems: NavItemType[] = [
-    {
-      title: "Dashboard",
-      link: "/dashboard",
-      icon: <DashboardIcon size={20} className="text-inverted" />,
-      inActiveIcon: <DashboardIcon2 size={20} className="text-primary" />,
-      slug: "dashboard",
-    },
     {
       title: "Jobs",
       link: "/jobs",
@@ -53,13 +41,6 @@ export const PortalNav = () => {
       icon: <ScoreIcon size={20} className="text-inverted" />,
       inActiveIcon: <ScoreIcon2 size={20} className="text-primary" />,
       slug: "score",
-    },
-    {
-      title: "SOP",
-      link: "/sop",
-      icon: <SopIcon size={20} className="text-inverted" />,
-      inActiveIcon: <SopIcon2 size={20} className="text-primary" />,
-      slug: "sop",
     },
   ];
 
@@ -96,15 +77,7 @@ export const PortalNav = () => {
               <LightModeIcon className="text-primary" size={24} />
             )}
           </Container>
-          <Container className="flex items-center gap-2">
-            <Container className="w-8 h-8 rounded-full bg-brand-tertiary-bg-bold flex items-center justify-center">
-              <UserIcon size={16} className="text-inverted" />
-            </Container>
-            <ChevronDownIcon
-              className="text-secondary cursor-pointer"
-              size={18}
-            />
-          </Container>
+          <PortalProfileMenu />
         </Container>
       </Container>
     </PortalWrapper>

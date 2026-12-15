@@ -1,7 +1,10 @@
 import { apiClient } from "@/lib/axios";
 import {
+  ChangePasswordPayload,
+  DeleteAccountResponse,
   ForgotPasswordPayload,
   LoginPayload,
+  Profile,
   RegisterResponse,
   RegisterUser,
   ResetPasswordPayload,
@@ -44,7 +47,21 @@ export const verifyOtp = async (payload: VerifyOtpPayload) => {
 
 // NOTE: not shown in the confirmed "Authentication" endpoint list — inferred
 // from the /cleaners/ pattern used by every other endpoint in this app.
-export const profile = async () => {
+export const profile = async (): Promise<Profile> => {
   const result = await apiClient.get("/cleaners/profile");
+  return result.data;
+};
+
+// POST /cleaners/password/reset (confirmed against Swagger) — the
+// signed-in cleaner's password change, not the forgot-password reset.
+export const changePassword = async (payload: ChangePasswordPayload) => {
+  const result = await apiClient.post("/cleaners/password/reset", payload);
+  return result.data;
+};
+
+// GET /cleaners/delete (confirmed against Swagger). Deletes the signed-in
+// cleaner's account; the API says this can't be undone.
+export const deleteAccount = async (): Promise<DeleteAccountResponse> => {
+  const result = await apiClient.get("/cleaners/delete");
   return result.data;
 };

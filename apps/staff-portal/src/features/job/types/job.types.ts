@@ -2,6 +2,8 @@ import { JobStatusValue } from "@resonance/ui/job-status";
 
 export type JobType = JobStatusValue;
 
+export type JobTab = "open" | "assigned" | "history";
+
 export interface PaginationQuery {
   page?: number;
   size?: number;
@@ -19,6 +21,12 @@ export interface Job {
   scheduled_start: string;
   scheduled_end: string;
   uniform_guidelines: string;
+}
+
+// Confirmed against Swagger — GET /v1/cleaners/jobs/open. Same as Job plus
+// how far the job is from the cleaner's set service location.
+export interface OpenJob extends Job {
+  distance: string;
 }
 
 export interface JobImage {
@@ -69,6 +77,8 @@ export interface JobDetails {
   checkout_at: string;
   uniform_guidelines: string;
   job_type: string;
+  is_claimed_job_type: boolean;
+  job_claimed: boolean;
   payout_amount: number;
   payout_currency: string;
   cleaning_location: {
