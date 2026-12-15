@@ -55,3 +55,10 @@ export interface SetServiceLocationPayload {
   // Omitted when the cleaner only sets one area.
   area2?: ServiceAreaPayload;
 }
+
+// GET /v1/cleaners/job-records (confirmed against Swagger).
+export interface JobRecords {
+  assigned: number;
+  completed: number;
+  released: number;
+}

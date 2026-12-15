@@ -52,17 +52,16 @@ export const profile = async (): Promise<Profile> => {
   return result.data;
 };
 
-// NOTE: not confirmed against Swagger — inferred from the /cleaners/ pattern
-// and client-portal's equivalent /client/change-password (old_password /
-// new_password payload shape).
+// POST /cleaners/password/reset (confirmed against Swagger) — the
+// signed-in cleaner's password change, not the forgot-password reset.
 export const changePassword = async (payload: ChangePasswordPayload) => {
-  const result = await apiClient.post("/cleaners/change-password", payload);
+  const result = await apiClient.post("/cleaners/password/reset", payload);
   return result.data;
 };
 
-// NOTE: not confirmed against Swagger — inferred from the /cleaners/ pattern
-// and client-portal's equivalent GET /client/delete-profile.
+// GET /cleaners/delete (confirmed against Swagger). Deletes the signed-in
+// cleaner's account; the API says this can't be undone.
 export const deleteAccount = async (): Promise<DeleteAccountResponse> => {
-  const result = await apiClient.get("/cleaners/delete-account");
+  const result = await apiClient.get("/cleaners/delete");
   return result.data;
 };
